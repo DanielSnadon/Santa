@@ -1,8 +1,11 @@
 using System;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 namespace santa.Data.Migrations;
+[DbContext(typeof(SantaDb))]
+[Migration("20261121120000_AddBudgetAndDrawAudit")]
 public partial class AddBudgetAndDrawAudit : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
