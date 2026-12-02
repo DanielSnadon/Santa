@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 ca-c
     && groupadd --system santa \
     && useradd --system --gid santa --home-dir /app --no-create-home santa
 COPY --from=build /out/santa-go /usr/local/bin/santa-go
-COPY --from=build /src/build/libsanta_native.so /usr/local/lib/libsanta_native.so
+COPY --from=build /usr/local/lib/libsanta_native.so* /usr/local/lib/
 COPY go/templates /app/templates
 COPY go/static /app/static
 COPY go/migrations /app/migrations
