@@ -71,6 +71,15 @@ func TestSameOrigin(t *testing.T) {
 	if sameOrigin(r) {
 		t.Fatal("cross origin accepted")
 	}
+	r.Header.Set("Origin", "null")
+	r.Header.Set("Sec-Fetch-Site", "same-origin")
+	if !sameOrigin(r) {
+		t.Fatal("same-origin browser form with opaque origin rejected")
+	}
+	r.Header.Set("Sec-Fetch-Site", "cross-site")
+	if sameOrigin(r) {
+		t.Fatal("cross-site request with opaque origin accepted")
+	}
 }
 
 func TestTemplatesLoad(t *testing.T) {

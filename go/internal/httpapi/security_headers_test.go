@@ -19,7 +19,7 @@ func TestRequestIDAndSecurityHeaders(t *testing.T) {
 	for key, want := range map[string]string{
 		"Cache-Control":          "no-store",
 		"X-Content-Type-Options": "nosniff",
-		"Referrer-Policy":        "no-referrer",
+		"Referrer-Policy":        "same-origin",
 	} {
 		if got := w.Header().Get(key); got != want {
 			t.Fatalf("%s=%q, want %q", key, got, want)
